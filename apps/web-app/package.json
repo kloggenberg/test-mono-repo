@@ -1,5 +1,14 @@
 {
   "name": "@test-mono-repo/web-app",
   "version": "0.0.1",
-  "private": true
+  "private": true,
+  "scripts": {
+    "build": "vite build",
+    "clean": "rimraf dist",
+    "dev": "vite",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.app.json"
+  }
 }

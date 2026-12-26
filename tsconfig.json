@@ -2,12 +2,5 @@
   "extends": "./tsconfig.base.json",
   "compileOnSave": false,
   "files": [],
-  "references": [
-    {
-      "path": "./apps/test-mono-repo-e2e"
-    },
-    {
-      "path": "./apps/web-app"
-    }
-  ]
+  "include": []
 }
