@@ -5,7 +5,13 @@ import App from './app';
 const meta = {
   title: 'Application/App',
   component: App,
-  decorators: [(Story) => <BrowserRouter><Story /></BrowserRouter>],
+  decorators: [
+    (Story) => (
+      <BrowserRouter>
+        <Story />
+      </BrowserRouter>
+    ),
+  ],
 } satisfies Meta<typeof App>;
 
 export default meta;

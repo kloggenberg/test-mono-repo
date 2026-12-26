@@ -7,7 +7,14 @@ const GlobalStyle = createGlobalStyle`
 `;
 
 const preview: Preview = {
-  decorators: [(Story) => <><GlobalStyle /><Story /></>],
+  decorators: [
+    (Story) => (
+      <>
+        <GlobalStyle />
+        <Story />
+      </>
+    ),
+  ],
 };
 
 export default preview;
