@@ -1,4 +1,4 @@
-name: Nx Monorepo CI
+name: Turborepo CI
 
 on:
   push:
@@ -8,8 +8,6 @@ on:
 
 env:
   NODE_VERSION: 20
-  # Nx Cloud token is passed as an env variable so Nx handles it automatically
-  NX_CLOUD_ACCESS_TOKEN: ${{ secrets.NX_CLOUD_ACCESS_TOKEN }}
 
 jobs:
   main:
@@ -18,10 +16,6 @@ jobs:
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
-        with:
-          # Fetch all history so Nx can compare the current branch to the base branch
-          fetch-depth: 0
-
       - name: Setup Node.js ${{ env.NODE_VERSION }}
         uses: actions/setup-node@v4
         with:
@@ -31,22 +25,18 @@ jobs:
       - name: Install Dependencies
         run: npm ci
 
-      - name: Derive Base and Head SHAs for Nx Affected
-        id: nx-set-shas
-        uses: nrwl/nx-set-shas@v4
-
       # Check if files are formatted correctly (very fast)
       - name: Check Formatting
-        run: npx nx format:check --base=${{ steps.nx-set-shas.outputs.base }} --head=${{ steps.nx-set-shas.outputs.head }}
+        run: npm run format:check
 
-      # Run Lint only on projects that changed
-      - name: Run Affected Lint
-        run: npx nx affected -t lint --parallel=3
+      - name: Run Lint
+        run: npm run lint
 
-      # Run Tests only on projects that changed (Optional - uncomment when ready)
-      # - name: Run Affected Test
-      #   run: npx nx affected -t test --parallel=3
+      - name: Run Tests
+        run: npm run test
 
-      # Run Build only on projects that changed (Optional - uncomment when ready)
-      # - name: Run Affected Build
-      #   run: npx nx affected -t build --parallel=3
+      - name: Build Applications
+        run: npm run build
+
+      - name: Build Storybook
+        run: npm run build-storybook
