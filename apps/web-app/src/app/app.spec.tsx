@@ -1,5 +1,6 @@
 import { render } from '@testing-library/react';
 import { BrowserRouter } from 'react-router-dom';
+import { describe, expect, it } from 'vitest';
 
 import App from './app';
 
@@ -13,15 +14,12 @@ describe('App', () => {
     expect(baseElement).toBeTruthy();
   });
 
-  it('should have a greeting as the title', () => {
-    const { getAllByText } = render(
+  it('should render the root route', () => {
+    const { getByText } = render(
       <BrowserRouter>
         <App />
       </BrowserRouter>
     );
-    expect(
-      getAllByText(new RegExp('Welcome @test-mono-repo/test-mono-repo', 'gi'))
-        .length > 0
-    ).toBeTruthy();
+    expect(getByText(/This is the generated root route/i)).toBeTruthy();
   });
 });
