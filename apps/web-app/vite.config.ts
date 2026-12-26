@@ -13,6 +13,9 @@ export default defineConfig(() => ({
     host: 'localhost',
   },
   plugins: [react()],
+  test: {
+    environment: 'jsdom',
+  },
   build: {
     outDir: './dist',
     emptyOutDir: true,
