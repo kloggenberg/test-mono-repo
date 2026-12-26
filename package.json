@@ -2,12 +2,16 @@
   "name": "test-mono-repo",
   "version": "0.0.0",
   "license": "MIT",
+  "packageManager": "npm@11.19.0",
   "scripts": {
     "build": "turbo run build",
     "clean": "turbo run clean",
     "dev": "turbo run dev",
     "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "lint": "turbo run lint",
+    "storybook": "turbo run storybook --filter=@test-mono-repo/web-app",
+    "build-storybook": "turbo run build-storybook --filter=@test-mono-repo/web-app",
     "test": "turbo run test",
     "typecheck": "turbo run typecheck"
   },
@@ -26,6 +30,8 @@
     "@swc/cli": "~0.6.0",
     "@swc/core": "~1.5.7",
     "@swc/helpers": "~0.5.11",
+    "@storybook/react-vite": "^10.1.0",
+    "storybook": "^10.1.0",
     "@testing-library/dom": "10.4.0",
     "@testing-library/react": "16.1.0",
     "@types/jest": "^30.0.0",
@@ -59,5 +65,8 @@
     "vite": "^6.0.0",
     "vitest": "^3.0.0"
   },
-  "workspaces": ["apps/*", "packages/*"]
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ]
 }
